@@ -1,247 +1,1075 @@
-<style>
-/* DEVIL UI · MULTI-CHARACTER ROSTER V5.7 MIN */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Noto+Serif+JP:wght@300;500;700;900&family=Noto+Serif+SC:wght@300;700;900&family=Plus+Jakarta+Sans:wght@700&display=swap');
-.devilR{--devil-cn:'Kozuka Mincho Pr6N','Kozuka Mincho Pro','Hiragino Mincho ProN','YuMincho','Noto Serif JP','Noto Serif SC','Songti SC',serif;--devil-eh:'Univers LT Std','Univers','Helvetica Neue','Plus Jakarta Sans',Arial,sans-serif;--devil-es:'Sabon LT Std','Sabon','Garamond','Cormorant Garamond',Georgia,serif;position:relative;width:100%;max-width:420px;aspect-ratio:3/4;min-height:460px;margin:0 auto;color:#16181D;font-family:var(--devil-cn);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-font-smoothing:antialiased}
-@supports not (aspect-ratio:3/4){.devilR{height:560px}}
-.devilR,.devilR *,.devilR *::before,.devilR *::after{box-sizing:border-box}
-.devilR_h{display:none!important}
-.devilR_st{position:absolute;inset:0;display:flex;align-items:center;transition:opacity .28s}
-.devilR_st.devilR_dim{opacity:0;pointer-events:none}
-.devilR_rail{width:100%;height:100%;overflow:hidden;scrollbar-width:none;padding:236px 16px;display:flex;flex-direction:column;gap:10px;touch-action:pan-y;-webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.26) 11%,#000 24%,#000 76%,rgba(0,0,0,.26) 89%,transparent);mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.26) 11%,#000 24%,#000 76%,rgba(0,0,0,.26) 89%,transparent)}
-.devilR_rail::-webkit-scrollbar{display:none}
-.devilR.devilR_hr .devilR_rail,.devilR.devilR_hd .devilR_rail{touch-action:none}
-.devilR.devilR_hr .devilR_rail,.devilR.devilR_hr .devilR_p{cursor:grab}
-.devilR.devilR_hd .devilR_rail,.devilR.devilR_hd .devilR_p{cursor:grabbing}
-.devilR_sl{position:relative;width:100%;height:84px;flex:0 0 84px;z-index:1}
-.devilR_sl.devilR_act{z-index:10}
-.devilR_hl{position:absolute;left:0;right:0;top:50%;height:118px;transform:translateY(-50%);border-radius:999px;pointer-events:none;z-index:0;opacity:0;transition:opacity .28s}
-.devilR_sl.devilR_act .devilR_hl{opacity:1}
-.devilR_hl::before,.devilR_hl::after{content:'';position:absolute;inset:0;border-radius:999px;border:1.2px solid rgba(255,255,255,.88);box-shadow:0 0 18px rgba(255,255,255,.42),inset 0 0 10px rgba(255,255,255,.18);opacity:0;will-change:inset,opacity}
-.devilR_sl.devilR_act .devilR_hl::before{animation:devilHalo 3.2s cubic-bezier(.18,.82,.28,1) infinite}
-.devilR_sl.devilR_act .devilR_hl::after{animation:devilHalo 3.2s cubic-bezier(.18,.82,.28,1) 1.6s infinite}
-@keyframes devilHalo{0%{inset:0;opacity:0}18%{opacity:.78}to{inset:-15px -11px;opacity:0}}
-.devilR_p{position:absolute;left:0;right:0;top:50%;z-index:1;height:82px;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.42);background:linear-gradient(135deg,#D9DFE8,#ECEFF4 52%,#CFD6E1);cursor:grab;padding:0 22px;display:flex;align-items:center;justify-content:space-between;outline:none;font:inherit;will-change:transform,opacity,filter,height;transition:height .36s cubic-bezier(.22,1,.36,1),border-color .28s,box-shadow .36s}
-.devilR_sl.devilR_act .devilR_p{height:118px;border-color:rgba(255,255,255,.96);box-shadow:0 0 18px rgba(255,255,255,.22),0 12px 28px rgba(10,14,22,.26)}
-.devilR.devilR_hr .devilR_sl.devilR_act .devilR_p{border-color:#FFF;box-shadow:0 0 0 2.5px rgba(255,255,255,.62),0 16px 34px rgba(10,14,22,.38)}
-.devilR_pbg,.devilR_dbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;-webkit-user-drag:none}
-.devilR_pbg{object-position:50% 30%;pointer-events:none}
-.devilR_err{opacity:0!important}
-.devilR_psc{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,17,24,.5),rgba(14,17,24,.1) 56%,rgba(14,17,24,.3));pointer-events:none}
-.devilR_pc{position:relative;z-index:2;min-width:0;display:flex;align-items:baseline;gap:10px;pointer-events:none}
-.devilR_pn{font-size:21px;font-weight:700;letter-spacing:.12em;color:#FFF;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.44)}
-.devilR_ps{font-family:var(--devil-es);font-style:italic;font-size:14px;letter-spacing:.06em;line-height:1;color:rgba(255,255,255,.82);white-space:nowrap}
-.devilR_eb{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 16px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--devil-eh);font-size:10px;font-weight:700;letter-spacing:.22em;color:#FFF;opacity:0;transform:translateX(8px);cursor:pointer;outline:none;appearance:none;transition:.26s;flex-shrink:0;pointer-events:none}
-.devilR_ea{font-size:11px;line-height:1;transition:transform .22s}
-.devilR_sl.devilR_act .devilR_eb{opacity:1;transform:none;pointer-events:auto}
-.devilR_sl.devilR_act .devilR_eb:hover{background:rgba(255,255,255,.94);color:#16181D;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-.devilR_sl.devilR_act .devilR_eb:hover .devilR_ea{transform:translateX(2px)}
-.devilR_sl.devilR_act .devilR_eb:active{transform:scale(.94)}
-.devilR_dt{position:absolute;inset:0;z-index:20;border-radius:26px;overflow:hidden;background:#14171E;will-change:clip-path;transition:clip-path .46s cubic-bezier(.22,1,.36,1)}
-.devilR_dbg{object-position:center 14%;opacity:.42;filter:blur(18px) saturate(.85) brightness(.9);transform:scale(1.09);will-change:filter,transform,opacity;transition:filter .48s cubic-bezier(.22,1,.36,1),transform .56s cubic-bezier(.22,1,.36,1),opacity .46s}
-.devilR_dt.devilR_op .devilR_dbg{opacity:1;filter:none;transform:none}
-.devilR_dt.devilR_op.devilR_nf .devilR_dbg{filter:blur(9px) saturate(.9) brightness(.72);transform:scale(1.04)}
-.devilR_dsc{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,10,15,.58),rgba(8,10,15,.24) 48%,rgba(8,10,15,.14) 74%,rgba(8,10,15,.52));transition:background-color .42s;pointer-events:none}
-.devilR_dt.devilR_nf .devilR_dsc{background-color:rgba(8,10,15,.28)}
-.devilR_dc{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .34s .16s}
-.devilR_dt.devilR_op .devilR_dc{opacity:1}
-.devilR_bk{position:absolute;top:16px;left:16px;z-index:7;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(16,19,26,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFF;font-family:var(--devil-cn);font-size:11px;letter-spacing:.16em;cursor:pointer;appearance:none;transition:.22s}
-.devilR_bk:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.9)}
-.devilR_bk:active{transform:scale(.95)}
-.devilR_et{position:absolute;top:18px;right:14px;z-index:4;display:flex;align-items:flex-start;gap:9px;pointer-events:none}
-.devilR_ea2{display:flex;flex-direction:column;align-items:center;margin-top:8px;gap:10px}
-.devilR_es{writing-mode:vertical-rl;white-space:nowrap;font-family:var(--devil-es);font-style:italic;font-size:11.5px;letter-spacing:.24em;color:rgba(255,255,255,.84);text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.devilR_er{width:1px;height:64px;background:linear-gradient(to bottom,rgba(255,255,255,.85),rgba(255,255,255,.08))}
-.devilR_em{display:flex;flex-direction:column;align-items:center;gap:14px}
-.devilR_ev{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:34px;font-weight:900;letter-spacing:.16em;line-height:.96;color:#FFF;text-shadow:0 4px 18px rgba(0,0,0,.52)}
-.devilR_eq{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:11.5px;font-weight:300;letter-spacing:.14em;line-height:1;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.72)}
-.devilR_ef{position:absolute;left:16px;bottom:10px;z-index:3;display:flex;align-items:baseline;gap:7px;pointer-events:none}
-.devilR_ef::before{content:'';width:16px;height:1px;align-self:center;background:rgba(255,255,255,.6)}
-.devilR_feh{font-family:var(--devil-eh);font-size:8.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.82)}
-.devilR_fes{font-family:var(--devil-es);font-style:italic;font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.68)}
-.devilR_pl{position:absolute;inset:0;z-index:5;pointer-events:none}
-.devilR_pw{position:absolute;left:16px;right:68px;pointer-events:none;display:flex;align-items:flex-start;gap:12px;z-index:4}
-.devilR_pw.devilR_po{z-index:9}
-.devilR_pa{top:20%}.devilR_pb{top:43%}.devilR_pc2{top:66%}
-.devilR_pbtn{position:relative;pointer-events:auto;display:inline-flex;align-items:flex-end;background:none;border:none;padding:2px 0 0;cursor:pointer;outline:none;appearance:none;font:inherit;color:#FFF;flex-shrink:0;text-align:left}
-.devilR_dot{width:5px;height:5px;border-radius:50%;background:#FFF;margin-bottom:-2px;flex-shrink:0;box-shadow:0 0 6px rgba(255,255,255,.85),0 0 12px rgba(255,255,255,.42);animation:devilDot 2.8s ease-in-out infinite;transition:transform .22s}
-@keyframes devilDot{0%,to{box-shadow:0 0 4px rgba(255,255,255,.68),0 0 10px rgba(255,255,255,.28)}50%{box-shadow:0 0 8px rgba(255,255,255,.98),0 0 16px rgba(255,255,255,.62)}}
-.devilR_arm{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;margin-left:13px;padding:0 10px 4px 3px;border-bottom:1px solid rgba(255,255,255,.78);box-shadow:0 2px 8px -2px rgba(255,255,255,.48)}
-.devilR_arm::before{content:'';position:absolute;left:-13px;bottom:-1px;width:15px;height:1px;background:rgba(255,255,255,.84);box-shadow:0 0 6px rgba(255,255,255,.65);transform-origin:right center;transform:rotate(-34deg)}
-.devilR_arm::after{content:'';position:absolute;left:0;bottom:-1.5px;width:46%;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.96) 50%,transparent);filter:blur(.6px);animation:devilFlow 3.2s ease-in-out infinite;pointer-events:none}
-.devilR_pb .devilR_arm::after{animation-delay:.9s}
-.devilR_pc2 .devilR_arm::after{animation-delay:1.8s}
-@keyframes devilFlow{0%{transform:translateX(-20%);opacity:0}25%{opacity:.95}75%{opacity:.85}to{transform:translateX(160%);opacity:0}}
-.devilR_peh{font-family:var(--devil-eh);font-size:7.5px;font-weight:700;letter-spacing:.2em;line-height:1;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap}
-.devilR_ptr{display:inline-flex;align-items:baseline;gap:5px}
-.devilR_pt{font-size:13.5px;font-weight:700;letter-spacing:.22em;line-height:1.1;color:#FFF;white-space:nowrap;text-shadow:0 0 10px rgba(255,255,255,.36),0 1px 8px rgba(0,0,0,.76);transition:transform .2s}
-.devilR_psh{font-family:var(--devil-es);font-style:italic;font-size:9.5px;letter-spacing:.04em;color:rgba(255,255,255,.68);white-space:nowrap}
-.devilR_pbtn:hover .devilR_pt{transform:translateY(-1px)}
-.devilR_pw.devilR_po .devilR_dot{transform:scale(1.35)}
-.devilR_pi{position:relative;pointer-events:auto;margin-top:-6px;flex:1;max-width:224px;min-width:0;padding:2px 0 4px 12px;border-left:1px solid rgba(255,255,255,.58);color:#FFF;text-shadow:0 1px 10px rgba(0,0,0,.94),0 0 20px rgba(0,0,0,.72);animation:devilIn .28s cubic-bezier(.22,1,.36,1)}
-.devilR_pi::before{content:'';position:absolute;left:-1px;top:0;width:5px;height:1px;background:rgba(255,255,255,.9)}
-@keyframes devilIn{0%{opacity:0;filter:blur(5px);transform:translateX(-6px)}to{opacity:1;filter:none;transform:none}}
-.devilR_l1{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
-.devilR_l1e{font-family:var(--devil-eh);font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-.devilR_l1n{font-family:var(--devil-es);font-style:italic;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.72)}
-.devilR_l2{padding-bottom:6px;margin-bottom:7px;border-bottom:.5px solid rgba(255,255,255,.32)}
-.devilR_l2c{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;line-height:1.38;color:rgba(255,255,255,.96)}
-.devilR_l2e{display:block;margin-top:2px;font-family:var(--devil-es);font-style:italic;font-size:9.5px;letter-spacing:.06em;line-height:1.25;color:rgba(255,255,255,.74)}
-.devilR_l3{margin:0;font-size:11.5px;font-weight:500;line-height:1.68;letter-spacing:.05em}
-.devilR_g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
-.devilR_gc{display:flex;flex-direction:column;gap:1px}
-.devilR_gl{display:flex;align-items:baseline;gap:4px}
-.devilR_gke{font-family:var(--devil-eh);font-size:7.5px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.64)}
-.devilR_gkc{font-size:9px;font-weight:300;letter-spacing:.1em;color:rgba(255,255,255,.76)}
-.devilR_gv{font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.32}
-.devilR_l4{margin-top:7px;padding-top:5px;border-top:.5px solid rgba(255,255,255,.22);display:flex;flex-wrap:wrap;gap:6px}
-.devilR_tg{font-size:9.5px;font-weight:500;letter-spacing:.1em;color:rgba(255,255,255,.9)}
-.devilR_tg::before{content:'· ';color:rgba(255,255,255,.62)}
-@media (max-width:560px){.devilR{min-height:416px}.devilR_rail{padding:196px 14px;gap:8px}.devilR_sl{height:74px;flex-basis:74px}.devilR_hl,.devilR_sl.devilR_act .devilR_p{height:104px}.devilR_p{height:72px;padding:0 18px}.devilR_pn{font-size:18px}.devilR_ps{font-size:13px}.devilR_eb{padding:6px 11px 6px 13px;font-size:9.5px}.devilR_dt{border-radius:22px}.devilR_em{gap:10px}.devilR_ev{font-size:28px}.devilR_eq{font-size:10.5px;letter-spacing:.1em}.devilR_es{font-size:10px}.devilR_pw{left:12px;right:58px;gap:9px}.devilR_pt{font-size:12.5px}.devilR_pi{max-width:196px;padding-left:9px}.devilR_l3,.devilR_gv{font-size:10.5px}}
-</style>
-<div class="devilR" id="devilRoot"><div class="devilR_st" id="devilSt"><div class="devilR_rail" id="devilRl" role="listbox" aria-label="角色列表"></div></div><div class="devilR_dt devilR_h" id="devilDt" aria-live="polite"></div></div>
-<script>
-(function(){
-/* ====== 【角色数据扩充区】复制下方任意一行即可新增角色与图片 ======
-   格式：[姓名, 英文名, 引语, 图片链接, 眼部裁剪, [身份,生辰,身高,习惯], 档案副标, 性格副标, 性格英文, 性格正文, 简介副标, 简介正文, [标签1,标签2,标签3]] */
-const devilData=[
-  ['沈听澜','Shen Tinglan','雨停之前，所有承诺都算临时有效。','图片link','50% 30%',['旧港书店店主','26 岁 · 10.14','185 cm','深夜留灯'],'旧港书店 · 个人检索表','冷感克制 · 折进书页的偏爱','Restrained Surface, Quiet Softness','克制疏离，却总在不经意处心软；习惯把情绪折进书页，不轻易开口解释。','旧纸堆与黑咖啡的守夜人','常年待在旧纸堆里，熟悉每一本善本的裂纹，也记得熟识之人常点的那杯黑咖啡。',['古籍修复','冷感声线','黑咖啡']],
-  ['陆昭野','Lu Zhaoye','别站在原地等风来，跟我走就是了。','图片link','50% 30%',['职业赛车手','24 岁 · 07.29','188 cm','随身带薄荷糖'],'赛道席位 · 个人检索表','直球张扬 · 寸步不让的锋芒','Unbridled Flame, Fierce Loyalty','直球张扬，护短且不肯认输；嘴上爱逗人，遇到麻烦时永远第一个挡在前面。','引擎轰鸣外的一段慢行长街','习惯在引擎轰鸣里寻找秩序，却愿意在夜色降临时放慢车速，陪人慢慢走完一条长街。',['赛道冠军','机车外套','薄荷糖']],
-  ['谢清晏','Xie Qingyan','你以为的巧合，大多是我算好的伏笔。','图片link','50% 30%',['画廊策展人','28 岁 · 02.11','183 cm','偏爱白茶'],'私藏展厅 · 个人检索表','温和从容 · 礼貌之下的掌控','Measured Grace, Silent Control','温和从容，掌控欲藏在礼貌之下；偏爱留白与分寸，也偏爱打破他节奏的人。','未公开藏品与唯一留白的灯光','擅长为每一幅画挑选最合适的灯光，却把最私人的那间展厅留给了从未公开的藏品。',['艺术策展','银边眼镜','白茶']],
-  ['周既明','Zhou Jiming','天亮以前的事，只算我们两个人的秘密。','图片link','50% 30%',['建筑系研究生','23 岁 · 11.03','181 cm','黑白胶片'],'暗房底片 · 个人检索表','清冽敏锐 · 显影液里的沉默','Silver Halide, Quiet Devotion','清冽敏锐，慢热寡言；很少把喜欢挂在嘴边，却把在意的人拍进了三卷底片。','破晓草图与窗台温热的茶','总在深夜画图，桌上堆着草图与显影液，窗外微亮时会替人留一杯温热的茶。',['黑白胶片','深夜画图','雪松香']]
-  // 新增角色请取消下行注释并替换内容（上一行末尾加英文逗号）：
-  // ,['新角色名','English Name','角色一句引语。','请替换为你的图片链接','50% 30%',['身份','年龄 · 生日','身高','习惯'],'档案副标','性格副标','Temperament Subtitle','性格正文。','简介副标','简介正文。',['标签一','标签二','标签三']]
-];
-/* ========== */
-const devilRoot=document.getElementById('devilRoot'),devilSt=document.getElementById('devilSt'),devilRl=document.getElementById('devilRl'),devilDt=document.getElementById('devilDt');
-if(!devilRoot||!devilSt||!devilRl||!devilDt||!devilData.length)return;
-const devilN=devilData.length,devilGM=[['ROLE','身份'],['BORN','生辰'],['STAT','身高'],['HABIT','习惯']],devilPM=[['01','DOSSIER','Index','档案','Personal Registry & Habitus'],['02','TEMPERAMENT','Persona','性格',''],['03','CHRONICLE','Narrative','简介','Fragments of an Unspoken Chronicle']];
-let devilAct=devilN,devilNote=-1,devilAF=null,devilCT=null,devilHT=null,devilHA=false,devilHP=null,devilHX=0,devilHY=0,devilLY=0,devilVT=0,devilHD=false,devilSC=false;
+<!DOCTYPE html>
+<html lang="en">
 
-function devilPad(){const s=devilRl.querySelector('.devilR_sl'),h=devilRl.clientHeight,sh=s?s.offsetHeight:84;if(h>sh)devilRl.style.paddingTop=devilRl.style.paddingBottom=Math.max(120,Math.round((h-sh)/2))+'px';}
-function devilRend(){
-  let h='';
-  for(let c=0;c<3;c++)for(let i=0;i<devilN;i++){
-    const d=devilData[i],si=c*devilN+i,a=si===devilAct;
-    h+='<div class="devilR_sl'+(a?' devilR_act':'')+'" data-devil-s="'+si+'" data-devil-c="'+i+'"><span class="devilR_hl" aria-hidden="true"></span><div class="devilR_p" data-devil-s="'+si+'" data-devil-c="'+i+'" role="option" tabindex="0" aria-selected="'+a+'"><img class="devilR_pbg" src="'+d[3]+'" alt="'+d[0]+'封面" draggable="false" style="object-position:'+(d[4]||'50% 30%')+'"><span class="devilR_psc" aria-hidden="true"></span><span class="devilR_pc"><span class="devilR_pn">'+d[0]+'</span><span class="devilR_ps" aria-hidden="true">'+d[1]+'</span></span><button type="button" class="devilR_eb" data-devil-e="'+i+'" data-devil-s="'+si+'" aria-label="查看'+d[0]+'详情"><span>ENTER</span><span class="devilR_ea" aria-hidden="true">→</span></button></div></div>';
-  }
-  devilRl.innerHTML=h;devilPad();
-  devilRl.querySelectorAll('.devilR_pbg').forEach(i=>i.addEventListener('error',()=>i.classList.add('devilR_err')));
-}
-function devilStep(){const s=devilRl.querySelectorAll('.devilR_sl');return s.length>1?s[1].offsetTop-s[0].offsetTop:94;}
-function devilBase(){const s=devilRl.querySelectorAll('.devilR_sl');return s.length?s[0].offsetTop-(devilRl.clientHeight-s[0].clientHeight)/2:0;}
-function devilNorm(){const g=devilStep()*devilN,t=devilRl.scrollTop;if(t<g*.5){devilRl.scrollTop=t+g;devilVT+=g;}else if(t>g*1.5){devilRl.scrollTop=t-g;devilVT-=g;}}
-function devilMag(raw){const st=devilStep(),b=devilBase();if(!st)return raw;const r=raw-b,c=Math.round(r/st)*st,n=Math.max(-1,Math.min(1,(r-c)/(st*.5)));return b+c+(n*.34+n*n*n*.66)*(st*.5);}
-function devilCurv(){
-  const sl=devilRl.querySelectorAll('.devilR_sl'),cy=devilRl.scrollTop+devilRl.clientHeight/2,md=Math.max(devilRl.clientHeight*.42,130);
-  let best=devilAct,minD=1e9;
-  sl.forEach((s,i)=>{
-    const dist=Math.abs(s.offsetTop+s.offsetHeight/2-cy);
-    if(dist<minD){minD=dist;best=i;}
-    const r=Math.min(dist/md,1),p=s.querySelector('.devilR_p');
-    if(p){p.style.transform='translateY(-50%) scale('+(1-r*.16).toFixed(3)+')';p.style.opacity=(1-r*.44).toFixed(3);p.style.filter='blur('+(r*3.2).toFixed(2)+'px) grayscale('+Math.round(r*78)+'%) brightness('+(1.06-r*.48).toFixed(2)+')';}
-  });
-  if(best!==devilAct){
-    devilAct=best;
-    sl.forEach((s,i)=>{const a=i===best;s.classList.toggle('devilR_act',a);const p=s.querySelector('.devilR_p');if(p)p.setAttribute('aria-selected',a+'');});
-    if(devilHA&&navigator.vibrate)try{navigator.vibrate(8);}catch(e){}
-  }
-}
-function devilAnim(to,dur){
-  if(devilAF){cancelAnimationFrame(devilAF);devilAF=null;}
-  const f=devilRl.scrollTop,chg=to-f;
-  if(Math.abs(chg)<.5||!dur){devilRl.scrollTop=to;devilNorm();devilCurv();return;}
-  const st=performance.now();
-  (function step(now){
-    const p=Math.min((now-st)/dur,1);
-    devilRl.scrollTop=f+chg*(1-Math.pow(1-p,4));devilNorm();devilCurv();
-    devilAF=p<1?requestAnimationFrame(step):null;
-  })(st);
-}
-function devilGo(si,sm){devilNorm();const s=devilRl.querySelectorAll('.devilR_sl')[si];if(s)devilAnim(s.offsetTop-(devilRl.clientHeight-s.clientHeight)/2,sm?320:0);}
-function devilClr(){if(devilHT){clearTimeout(devilHT);devilHT=null;}}
-function devilBeg(pid,x,y){
-  devilClr();devilHA=devilHD=false;devilHP=pid;devilHX=x;devilHY=devilLY=y;devilVT=devilRl.scrollTop;
-  devilHT=setTimeout(()=>{
-    devilClr();if(devilHA)return;devilHA=true;
-    if(devilAF){cancelAnimationFrame(devilAF);devilAF=null;}
-    devilVT=devilRl.scrollTop;devilRoot.classList.add('devilR_hr');
-    if(devilRl.setPointerCapture&&devilHP!==null&&devilHP!=='t')try{devilRl.setPointerCapture(devilHP);}catch(e){}
-  },140);
-}
-function devilMov(x,y){
-  if(!devilHA){if(Math.abs(x-devilHX)>24||Math.abs(y-devilHY)>28)devilClr();return;}
-  const dy=devilLY-y;devilLY=y;
-  if(Math.abs(y-devilHY)>2){devilHD=true;devilRoot.classList.add('devilR_hd');}
-  devilVT+=dy*1.28;devilRl.scrollTop=devilMag(devilVT);devilNorm();devilCurv();
-}
-function devilEnd(){
-  devilClr();const wa=devilHA,wd=devilHD;devilHA=devilHD=false;devilHP=null;
-  devilRoot.classList.remove('devilR_hr','devilR_hd');
-  if(wa){devilNorm();devilCurv();devilGo(devilAct,true);}
-  if(wa||wd){devilSC=true;setTimeout(()=>{devilSC=false;},240);}
-}
-function devilClip(){
-  const ap=devilRl.querySelector('.devilR_sl.devilR_act .devilR_p'),rr=devilRoot.getBoundingClientRect();
-  if(!ap||!rr.height)return 'inset(38% 16px 38% 16px round 999px)';
-  const pr=ap.getBoundingClientRect();
-  return 'inset('+Math.max(0,Math.round(pr.top-rr.top))+'px '+Math.max(0,Math.round(rr.right-pr.right))+'px '+Math.max(0,Math.round(rr.bottom-pr.bottom))+'px '+Math.max(0,Math.round(pr.left-rr.left))+'px round 999px)';
-}
-function devilOpen(ci){
-  if(devilCT){clearTimeout(devilCT);devilCT=null;}
-  const d=devilData[ci],qt='“'+String(d[2]||'').trim().replace(/^[“"「『]+|[”"」』]+$/g,'')+'”',pos=['devilR_pa','devilR_pb','devilR_pc2'];
-  devilNote=-1;
-  const bd=[
-    '<div class="devilR_l1"><span class="devilR_l1e">DOSSIER</span><span class="devilR_l1n">No. 01</span></div><div class="devilR_l2"><span class="devilR_l2c">'+d[6]+'</span><span class="devilR_l2e">'+devilPM[0][4]+'</span></div><div class="devilR_g">'+devilGM.map((m,k)=>'<div class="devilR_gc"><div class="devilR_gl"><span class="devilR_gke">'+m[0]+'</span><span class="devilR_gkc">'+m[1]+'</span></div><span class="devilR_gv">'+(d[5][k]||'')+'</span></div>').join('')+'</div>',
-    '<div class="devilR_l1"><span class="devilR_l1e">TEMPERAMENT</span><span class="devilR_l1n">No. 02</span></div><div class="devilR_l2"><span class="devilR_l2c">'+d[7]+'</span><span class="devilR_l2e">'+d[8]+'</span></div><p class="devilR_l3">'+d[9]+'</p>',
-    '<div class="devilR_l1"><span class="devilR_l1e">CHRONICLE</span><span class="devilR_l1n">No. 03</span></div><div class="devilR_l2"><span class="devilR_l2c">'+d[10]+'</span><span class="devilR_l2e">'+devilPM[2][4]+'</span></div><p class="devilR_l3">'+d[11]+'</p>'+(d[12]&&d[12].length?'<div class="devilR_l4">'+d[12].map(t=>'<span class="devilR_tg">'+t+'</span>').join('')+'</div>':'')
-  ];
-  const ps=devilPM.map((m,ni)=>'<div class="devilR_pw '+pos[ni]+'" data-devil-w="'+ni+'"><button type="button" class="devilR_pbtn" data-devil-n="'+ni+'" aria-expanded="false"><span class="devilR_dot" aria-hidden="true"></span><span class="devilR_arm"><span class="devilR_peh">'+m[0]+' / '+m[1]+'</span><span class="devilR_ptr"><span class="devilR_pt">'+m[3]+'</span><span class="devilR_psh">'+m[2]+'</span></span></span></button><div class="devilR_pi devilR_h" data-devil-p="'+ni+'">'+bd[ni]+'</div></div>').join('');
-  devilDt.innerHTML='<img class="devilR_dbg" src="'+d[3]+'" alt="'+d[0]+'立绘" draggable="false"><div class="devilR_dsc" aria-hidden="true"></div><div class="devilR_dc"><button type="button" class="devilR_bk" id="devilBk">← 返回</button><div class="devilR_et" aria-hidden="true"><div class="devilR_ea2"><span class="devilR_es">'+d[1]+'</span><span class="devilR_er"></span></div><div class="devilR_em"><span class="devilR_ev">'+d[0]+'</span><span class="devilR_eq">'+qt+'</span></div></div><div class="devilR_ef"><span class="devilR_feh">ARCHIVE</span><span class="devilR_fes">Editorial Folio</span></div><div class="devilR_pl">'+ps+'</div></div>';
-  const bg=devilDt.querySelector('.devilR_dbg');if(bg)bg.addEventListener('error',()=>bg.classList.add('devilR_err'));
-  const sc=devilClip();
-  devilDt.classList.remove('devilR_h','devilR_op','devilR_nf');
-  devilDt.style.transition='none';devilDt.style.clipPath=sc;void devilDt.offsetWidth;
-  devilDt.style.transition='clip-path .46s cubic-bezier(.22,1,.36,1)';devilDt.style.clipPath='inset(0 round 26px)';
-  devilDt.classList.add('devilR_op');devilSt.classList.add('devilR_dim');
-}
-function devilTog(ni){
-  const nx=devilNote===ni?-1:ni;devilNote=nx;
-  devilDt.classList.toggle('devilR_nf',nx!==-1);
-  devilDt.querySelectorAll('.devilR_pw').forEach((w,i)=>{
-    const op=i===nx;w.classList.toggle('devilR_po',op);
-    const b=w.querySelector('.devilR_pbtn'),p=w.querySelector('.devilR_pi');
-    if(b)b.setAttribute('aria-expanded',op+'');if(p)p.classList.toggle('devilR_h',!op);
-  });
-}
-function devilBack(){
-  devilSt.classList.remove('devilR_dim');devilDt.classList.remove('devilR_op','devilR_nf');
-  devilDt.style.transition='clip-path .36s cubic-bezier(.4,0,.2,1)';devilDt.style.clipPath=devilClip();
-  devilCT=setTimeout(()=>{devilDt.classList.add('devilR_h');devilCT=null;},360);
-}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
 
-window.addEventListener('resize',()=>{devilPad();devilGo(devilAct,false);devilCurv();});
-devilRl.addEventListener('pointerdown',e=>{if((e.pointerType==='mouse'&&e.button!==0)||e.target.closest('.devilR_eb'))return;devilBeg(e.pointerId,e.clientX,e.clientY);});
-devilRl.addEventListener('pointermove',e=>{if(devilHP===null||devilHP==='t'||e.pointerId!==devilHP)return;if(devilHA&&e.cancelable)e.preventDefault();devilMov(e.clientX,e.clientY);});
-devilRl.addEventListener('pointerup',e=>{if(devilHP!==null&&e.pointerId===devilHP)devilEnd();});
-devilRl.addEventListener('pointercancel',e=>{if(devilHP!==null&&e.pointerId===devilHP)devilEnd();});
-devilRl.addEventListener('touchstart',e=>{if(!e.target.closest('.devilR_eb')&&devilHP===null&&e.touches.length===1)devilBeg('t',e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-devilRl.addEventListener('touchmove',e=>{if(!e.touches.length)return;if(devilHA&&e.cancelable)e.preventDefault();if(devilHP==='t')devilMov(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
-devilRl.addEventListener('touchend',()=>{if(devilHP==='t')devilEnd();});
-devilRl.addEventListener('touchcancel',()=>{if(devilHP==='t')devilEnd();});
-devilRl.addEventListener('contextmenu',e=>{if(devilHA||devilHD)e.preventDefault();});
-devilRl.addEventListener('click',e=>{
-  const eb=e.target.closest('.devilR_eb');
-  if(eb){if(devilSC){e.preventDefault();e.stopPropagation();return;}const es=+eb.dataset.devilS,ec=+eb.dataset.devilE;if(!Number.isNaN(ec)&&es===devilAct)devilOpen(ec);return;}
-  if(devilSC){e.preventDefault();e.stopPropagation();return;}
-  const pt=e.target.closest('.devilR_p');if(!pt)return;
-  const si=+pt.dataset.devilS;if(!Number.isNaN(si)&&si!==devilAct)devilGo(si,true);
-});
-devilDt.addEventListener('click',e=>{
-  if(e.target.closest('#devilBk')){devilBack();return;}
-  const pb=e.target.closest('.devilR_pbtn');
-  if(pb){const ni=+pb.dataset.devilN;if(!Number.isNaN(ni))devilTog(ni);return;}
-  if(!e.target.closest('.devilR_pi'))devilTog(-1);
-});
-devilRend();devilGo(devilAct,false);devilCurv();
-})();
-</script>
+<body>
+  <style>
+    /* DEVIL UI · MULTI-CHARACTER ROSTER V5.7 MIN */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Noto+Serif+JP:wght@300;500;700;900&family=Noto+Serif+SC:wght@300;700;900&family=Plus+Jakarta+Sans:wght@700&display=swap');
+
+    .devilR {
+      --devil-cn: 'Kozuka Mincho Pr6N', 'Kozuka Mincho Pro', 'Hiragino Mincho ProN', 'YuMincho', 'Noto Serif JP', 'Noto Serif SC', 'Songti SC', serif;
+      --devil-eh: 'Univers LT Std', 'Univers', 'Helvetica Neue', 'Plus Jakarta Sans', Arial, sans-serif;
+      --devil-es: 'Sabon LT Std', 'Sabon', 'Garamond', 'Cormorant Garamond', Georgia, serif;
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3/4;
+      min-height: 460px;
+      margin: 0 auto;
+      color: #16181D;
+      font-family: var(--devil-cn);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-font-smoothing: antialiased
+    }
+
+    @supports not (aspect-ratio:3/4) {
+      .devilR {
+        height: 560px
+      }
+    }
+
+    .devilR,
+    .devilR *,
+    .devilR *::before,
+    .devilR *::after {
+      box-sizing: border-box
+    }
+
+    .devilR_h {
+      display: none !important
+    }
+
+    .devilR_st {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      transition: opacity .28s
+    }
+
+    .devilR_st.devilR_dim {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .devilR_rail {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      scrollbar-width: none;
+      padding: 236px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      touch-action: pan-y;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .26) 11%, #000 24%, #000 76%, rgba(0, 0, 0, .26) 89%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .26) 11%, #000 24%, #000 76%, rgba(0, 0, 0, .26) 89%, transparent)
+    }
+
+    .devilR_rail::-webkit-scrollbar {
+      display: none
+    }
+
+    .devilR.devilR_hr .devilR_rail,
+    .devilR.devilR_hd .devilR_rail {
+      touch-action: none
+    }
+
+    .devilR.devilR_hr .devilR_rail,
+    .devilR.devilR_hr .devilR_p {
+      cursor: grab
+    }
+
+    .devilR.devilR_hd .devilR_rail,
+    .devilR.devilR_hd .devilR_p {
+      cursor: grabbing
+    }
+
+    .devilR_sl {
+      position: relative;
+      width: 100%;
+      height: 84px;
+      flex: 0 0 84px;
+      z-index: 1
+    }
+
+    .devilR_sl.devilR_act {
+      z-index: 10
+    }
+
+    .devilR_hl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 118px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity .28s
+    }
+
+    .devilR_sl.devilR_act .devilR_hl {
+      opacity: 1
+    }
+
+    .devilR_hl::before,
+    .devilR_hl::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1.2px solid rgba(255, 255, 255, .88);
+      box-shadow: 0 0 18px rgba(255, 255, 255, .42), inset 0 0 10px rgba(255, 255, 255, .18);
+      opacity: 0;
+      will-change: inset, opacity
+    }
+
+    .devilR_sl.devilR_act .devilR_hl::before {
+      animation: devilHalo 3.2s cubic-bezier(.18, .82, .28, 1) infinite
+    }
+
+    .devilR_sl.devilR_act .devilR_hl::after {
+      animation: devilHalo 3.2s cubic-bezier(.18, .82, .28, 1) 1.6s infinite
+    }
+
+    @keyframes devilHalo {
+      0% {
+        inset: 0;
+        opacity: 0
+      }
+
+      18% {
+        opacity: .78
+      }
+
+      to {
+        inset: -15px -11px;
+        opacity: 0
+      }
+    }
+
+    .devilR_p {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      z-index: 1;
+      height: 82px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .42);
+      background: linear-gradient(135deg, #D9DFE8, #ECEFF4 52%, #CFD6E1);
+      cursor: grab;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      outline: none;
+      font: inherit;
+      will-change: transform, opacity, filter, height;
+      transition: height .36s cubic-bezier(.22, 1, .36, 1), border-color .28s, box-shadow .36s
+    }
+
+    .devilR_sl.devilR_act .devilR_p {
+      height: 118px;
+      border-color: rgba(255, 255, 255, .96);
+      box-shadow: 0 0 18px rgba(255, 255, 255, .22), 0 12px 28px rgba(10, 14, 22, .26)
+    }
+
+    .devilR.devilR_hr .devilR_sl.devilR_act .devilR_p {
+      border-color: #FFF;
+      box-shadow: 0 0 0 2.5px rgba(255, 255, 255, .62), 0 16px 34px rgba(10, 14, 22, .38)
+    }
+
+    .devilR_pbg,
+    .devilR_dbg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      -webkit-user-drag: none
+    }
+
+    .devilR_pbg {
+      object-position: 50% 30%;
+      pointer-events: none
+    }
+
+    .devilR_err {
+      opacity: 0 !important
+    }
+
+    .devilR_psc {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(14, 17, 24, .5), rgba(14, 17, 24, .1) 56%, rgba(14, 17, 24, .3));
+      pointer-events: none
+    }
+
+    .devilR_pc {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      pointer-events: none
+    }
+
+    .devilR_pn {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: #FFF;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .44)
+    }
+
+    .devilR_ps {
+      font-family: var(--devil-es);
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: .06em;
+      line-height: 1;
+      color: rgba(255, 255, 255, .82);
+      white-space: nowrap
+    }
+
+    .devilR_eb {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .22);
+      border: 1px solid rgba(255, 255, 255, .76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: var(--devil-eh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      color: #FFF;
+      opacity: 0;
+      transform: translateX(8px);
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      transition: .26s;
+      flex-shrink: 0;
+      pointer-events: none
+    }
+
+    .devilR_ea {
+      font-size: 11px;
+      line-height: 1;
+      transition: transform .22s
+    }
+
+    .devilR_sl.devilR_act .devilR_eb {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto
+    }
+
+    .devilR_sl.devilR_act .devilR_eb:hover {
+      background: rgba(255, 255, 255, .94);
+      color: #16181D;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .22)
+    }
+
+    .devilR_sl.devilR_act .devilR_eb:hover .devilR_ea {
+      transform: translateX(2px)
+    }
+
+    .devilR_sl.devilR_act .devilR_eb:active {
+      transform: scale(.94)
+    }
+
+    .devilR_dt {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #14171E;
+      will-change: clip-path;
+      transition: clip-path .46s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .devilR_dbg {
+      object-position: center 14%;
+      opacity: .42;
+      filter: blur(18px) saturate(.85) brightness(.9);
+      transform: scale(1.09);
+      will-change: filter, transform, opacity;
+      transition: filter .48s cubic-bezier(.22, 1, .36, 1), transform .56s cubic-bezier(.22, 1, .36, 1), opacity .46s
+    }
+
+    .devilR_dt.devilR_op .devilR_dbg {
+      opacity: 1;
+      filter: none;
+      transform: none
+    }
+
+    .devilR_dt.devilR_op.devilR_nf .devilR_dbg {
+      filter: blur(9px) saturate(.9) brightness(.72);
+      transform: scale(1.04)
+    }
+
+    .devilR_dsc {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(105deg, rgba(8, 10, 15, .58), rgba(8, 10, 15, .24) 48%, rgba(8, 10, 15, .14) 74%, rgba(8, 10, 15, .52));
+      transition: background-color .42s;
+      pointer-events: none
+    }
+
+    .devilR_dt.devilR_nf .devilR_dsc {
+      background-color: rgba(8, 10, 15, .28)
+    }
+
+    .devilR_dc {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity .34s .16s
+    }
+
+    .devilR_dt.devilR_op .devilR_dc {
+      opacity: 1
+    }
+
+    .devilR_bk {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 7;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .5);
+      background: rgba(16, 19, 26, .28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF;
+      font-family: var(--devil-cn);
+      font-size: 11px;
+      letter-spacing: .16em;
+      cursor: pointer;
+      appearance: none;
+      transition: .22s
+    }
+
+    .devilR_bk:hover {
+      background: rgba(255, 255, 255, .22);
+      border-color: rgba(255, 255, 255, .9)
+    }
+
+    .devilR_bk:active {
+      transform: scale(.95)
+    }
+
+    .devilR_et {
+      position: absolute;
+      top: 18px;
+      right: 14px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      pointer-events: none
+    }
+
+    .devilR_ea2 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+      gap: 10px
+    }
+
+    .devilR_es {
+      writing-mode: vertical-rl;
+      white-space: nowrap;
+      font-family: var(--devil-es);
+      font-style: italic;
+      font-size: 11.5px;
+      letter-spacing: .24em;
+      color: rgba(255, 255, 255, .84);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .5)
+    }
+
+    .devilR_er {
+      width: 1px;
+      height: 64px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, .85), rgba(255, 255, 255, .08))
+    }
+
+    .devilR_em {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px
+    }
+
+    .devilR_ev {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      white-space: nowrap;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      line-height: .96;
+      color: #FFF;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, .52)
+    }
+
+    .devilR_eq {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 300;
+      letter-spacing: .14em;
+      line-height: 1;
+      color: rgba(255, 255, 255, .9);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .72)
+    }
+
+    .devilR_ef {
+      position: absolute;
+      left: 16px;
+      bottom: 10px;
+      z-index: 3;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      pointer-events: none
+    }
+
+    .devilR_ef::before {
+      content: '';
+      width: 16px;
+      height: 1px;
+      align-self: center;
+      background: rgba(255, 255, 255, .6)
+    }
+
+    .devilR_feh {
+      font-family: var(--devil-eh);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .82)
+    }
+
+    .devilR_fes {
+      font-family: var(--devil-es);
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: rgba(255, 255, 255, .68)
+    }
+
+    .devilR_pl {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none
+    }
+
+    .devilR_pw {
+      position: absolute;
+      left: 16px;
+      right: 68px;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      z-index: 4
+    }
+
+    .devilR_pw.devilR_po {
+      z-index: 9
+    }
+
+    .devilR_pa {
+      top: 20%
+    }
+
+    .devilR_pb {
+      top: 43%
+    }
+
+    .devilR_pc2 {
+      top: 66%
+    }
+
+    .devilR_pbtn {
+      position: relative;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: flex-end;
+      background: none;
+      border: none;
+      padding: 2px 0 0;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      font: inherit;
+      color: #FFF;
+      flex-shrink: 0;
+      text-align: left
+    }
+
+    .devilR_dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #FFF;
+      margin-bottom: -2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(255, 255, 255, .85), 0 0 12px rgba(255, 255, 255, .42);
+      animation: devilDot 2.8s ease-in-out infinite;
+      transition: transform .22s
+    }
+
+    @keyframes devilDot {
+
+      0%,
+      to {
+        box-shadow: 0 0 4px rgba(255, 255, 255, .68), 0 0 10px rgba(255, 255, 255, .28)
+      }
+
+      50% {
+        box-shadow: 0 0 8px rgba(255, 255, 255, .98), 0 0 16px rgba(255, 255, 255, .62)
+      }
+    }
+
+    .devilR_arm {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-left: 13px;
+      padding: 0 10px 4px 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, .78);
+      box-shadow: 0 2px 8px -2px rgba(255, 255, 255, .48)
+    }
+
+    .devilR_arm::before {
+      content: '';
+      position: absolute;
+      left: -13px;
+      bottom: -1px;
+      width: 15px;
+      height: 1px;
+      background: rgba(255, 255, 255, .84);
+      box-shadow: 0 0 6px rgba(255, 255, 255, .65);
+      transform-origin: right center;
+      transform: rotate(-34deg)
+    }
+
+    .devilR_arm::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1.5px;
+      width: 46%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .96) 50%, transparent);
+      filter: blur(.6px);
+      animation: devilFlow 3.2s ease-in-out infinite;
+      pointer-events: none
+    }
+
+    .devilR_pb .devilR_arm::after {
+      animation-delay: .9s
+    }
+
+    .devilR_pc2 .devilR_arm::after {
+      animation-delay: 1.8s
+    }
+
+    @keyframes devilFlow {
+      0% {
+        transform: translateX(-20%);
+        opacity: 0
+      }
+
+      25% {
+        opacity: .95
+      }
+
+      75% {
+        opacity: .85
+      }
+
+      to {
+        transform: translateX(160%);
+        opacity: 0
+      }
+    }
+
+    .devilR_peh {
+      font-family: var(--devil-eh);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .72);
+      white-space: nowrap
+    }
+
+    .devilR_ptr {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px
+    }
+
+    .devilR_pt {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      line-height: 1.1;
+      color: #FFF;
+      white-space: nowrap;
+      text-shadow: 0 0 10px rgba(255, 255, 255, .36), 0 1px 8px rgba(0, 0, 0, .76);
+      transition: transform .2s
+    }
+
+    .devilR_psh {
+      font-family: var(--devil-es);
+      font-style: italic;
+      font-size: 9.5px;
+      letter-spacing: .04em;
+      color: rgba(255, 255, 255, .68);
+      white-space: nowrap
+    }
+
+    .devilR_pbtn:hover .devilR_pt {
+      transform: translateY(-1px)
+    }
+
+    .devilR_pw.devilR_po .devilR_dot {
+      transform: scale(1.35)
+    }
+
+    .devilR_pi {
+      position: relative;
+      pointer-events: auto;
+      margin-top: -6px;
+      flex: 1;
+      max-width: 224px;
+      min-width: 0;
+      padding: 2px 0 4px 12px;
+      border-left: 1px solid rgba(255, 255, 255, .58);
+      color: #FFF;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .94), 0 0 20px rgba(0, 0, 0, .72);
+      animation: devilIn .28s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .devilR_pi::before {
+      content: '';
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 5px;
+      height: 1px;
+      background: rgba(255, 255, 255, .9)
+    }
+
+    @keyframes devilIn {
+      0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateX(-6px)
+      }
+
+      to {
+        opacity: 1;
+        filter: none;
+        transform: none
+      }
+    }
+
+    .devilR_l1 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px
+    }
+
+    .devilR_l1e {
+      font-family: var(--devil-eh);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase
+    }
+
+    .devilR_l1n {
+      font-family: var(--devil-es);
+      font-style: italic;
+      font-size: 9.5px;
+      letter-spacing: .08em;
+      color: rgba(255, 255, 255, .72)
+    }
+
+    .devilR_l2 {
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: .5px solid rgba(255, 255, 255, .32)
+    }
+
+    .devilR_l2c {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, .96)
+    }
+
+    .devilR_l2e {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--devil-es);
+      font-style: italic;
+      font-size: 9.5px;
+      letter-spacing: .06em;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, .74)
+    }
+
+    .devilR_l3 {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.68;
+      letter-spacing: .05em
+    }
+
+    .devilR_g {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 10px
+    }
+
+    .devilR_gc {
+      display: flex;
+      flex-direction: column;
+      gap: 1px
+    }
+
+    .devilR_gl {
+      display: flex;
+      align-items: baseline;
+      gap: 4px
+    }
+
+    .devilR_gke {
+      font-family: var(--devil-eh);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: rgba(255, 255, 255, .64)
+    }
+
+    .devilR_gkc {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: .1em;
+      color: rgba(255, 255, 255, .76)
+    }
+
+    .devilR_gv {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      line-height: 1.32
+    }
+
+    .devilR_l4 {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: .5px solid rgba(255, 255, 255, .22);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .devilR_tg {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      color: rgba(255, 255, 255, .9)
+    }
+
+    .devilR_tg::before {
+      content: '· ';
+      color: rgba(255, 255, 255, .62)
+    }
+
+    @media (max-width:560px) {
+      .devilR {
+        min-height: 416px
+      }
+
+      .devilR_rail {
+        padding: 196px 14px;
+        gap: 8px
+      }
+
+      .devilR_sl {
+        height: 74px;
+        flex-basis: 74px
+      }
+
+      .devilR_hl,
+      .devilR_sl.devilR_act .devilR_p {
+        height: 104px
+      }
+
+      .devilR_p {
+        height: 72px;
+        padding: 0 18px
+      }
+
+      .devilR_pn {
+        font-size: 18px
+      }
+
+      .devilR_ps {
+        font-size: 13px
+      }
+
+      .devilR_eb {
+        padding: 6px 11px 6px 13px;
+        font-size: 9.5px
+      }
+
+      .devilR_dt {
+        border-radius: 22px
+      }
+
+      .devilR_em {
+        gap: 10px
+      }
+
+      .devilR_ev {
+        font-size: 28px
+      }
+
+      .devilR_eq {
+        font-size: 10.5px;
+        letter-spacing: .1em
+      }
+
+      .devilR_es {
+        font-size: 10px
+      }
+
+      .devilR_pw {
+        left: 12px;
+        right: 58px;
+        gap: 9px
+      }
+
+      .devilR_pt {
+        font-size: 12.5px
+      }
+
+      .devilR_pi {
+        max-width: 196px;
+        padding-left: 9px
+      }
+
+      .devilR_l3,
+      .devilR_gv {
+        font-size: 10.5px
+      }
+    }
+  </style>
+  <div class="devilR" id="devilRoot">
+    <div class="devilR_st" id="devilSt">
+      <div class="devilR_rail" id="devilRl" role="listbox" aria-label="角色列表"></div>
+    </div>
+    <div class="devilR_dt devilR_h" id="devilDt" aria-live="polite"></div>
+  </div>
+  <script>
+    (function () {
+      /* ====== 【角色数据扩充区】复制下方任意一行即可新增角色与图片 ======
+         格式：[姓名, 英文名, 引语, 图片链接, 眼部裁剪, [身份,生辰,身高,习惯], 档案副标, 性格副标, 性格英文, 性格正文, 简介副标, 简介正文, [标签1,标签2,标签3]] */
+      const devilData = [
+        ['沈听澜', 'Shen Tinglan', '雨停之前，所有承诺都算临时有效。', '图片link', '50% 30%', ['旧港书店店主', '26 岁 · 10.14', '185 cm', '深夜留灯'], '旧港书店 · 个人检索表', '冷感克制 · 折进书页的偏爱', 'Restrained Surface, Quiet Softness', '克制疏离，却总在不经意处心软；习惯把情绪折进书页，不轻易开口解释。', '旧纸堆与黑咖啡的守夜人', '常年待在旧纸堆里，熟悉每一本善本的裂纹，也记得熟识之人常点的那杯黑咖啡。', ['古籍修复', '冷感声线', '黑咖啡']],
+        ['陆昭野', 'Lu Zhaoye', '别站在原地等风来，跟我走就是了。', '图片link', '50% 30%', ['职业赛车手', '24 岁 · 07.29', '188 cm', '随身带薄荷糖'], '赛道席位 · 个人检索表', '直球张扬 · 寸步不让的锋芒', 'Unbridled Flame, Fierce Loyalty', '直球张扬，护短且不肯认输；嘴上爱逗人，遇到麻烦时永远第一个挡在前面。', '引擎轰鸣外的一段慢行长街', '习惯在引擎轰鸣里寻找秩序，却愿意在夜色降临时放慢车速，陪人慢慢走完一条长街。', ['赛道冠军', '机车外套', '薄荷糖']],
+        ['谢清晏', 'Xie Qingyan', '你以为的巧合，大多是我算好的伏笔。', '图片link', '50% 30%', ['画廊策展人', '28 岁 · 02.11', '183 cm', '偏爱白茶'], '私藏展厅 · 个人检索表', '温和从容 · 礼貌之下的掌控', 'Measured Grace, Silent Control', '温和从容，掌控欲藏在礼貌之下；偏爱留白与分寸，也偏爱打破他节奏的人。', '未公开藏品与唯一留白的灯光', '擅长为每一幅画挑选最合适的灯光，却把最私人的那间展厅留给了从未公开的藏品。', ['艺术策展', '银边眼镜', '白茶']],
+        ['周既明', 'Zhou Jiming', '天亮以前的事，只算我们两个人的秘密。', '图片link', '50% 30%', ['建筑系研究生', '23 岁 · 11.03', '181 cm', '黑白胶片'], '暗房底片 · 个人检索表', '清冽敏锐 · 显影液里的沉默', 'Silver Halide, Quiet Devotion', '清冽敏锐，慢热寡言；很少把喜欢挂在嘴边，却把在意的人拍进了三卷底片。', '破晓草图与窗台温热的茶', '总在深夜画图，桌上堆着草图与显影液，窗外微亮时会替人留一杯温热的茶。', ['黑白胶片', '深夜画图', '雪松香']]
+        // 新增角色请取消下行注释并替换内容（上一行末尾加英文逗号）：
+        // ,['新角色名','English Name','角色一句引语。','请替换为你的图片链接','50% 30%',['身份','年龄 · 生日','身高','习惯'],'档案副标','性格副标','Temperament Subtitle','性格正文。','简介副标','简介正文。',['标签一','标签二','标签三']]
+      ];
+      /* ========== */
+      const devilRoot = document.getElementById('devilRoot'), devilSt = document.getElementById('devilSt'), devilRl = document.getElementById('devilRl'), devilDt = document.getElementById('devilDt');
+      if (!devilRoot || !devilSt || !devilRl || !devilDt || !devilData.length) return;
+      const devilN = devilData.length, devilGM = [['ROLE', '身份'], ['BORN', '生辰'], ['STAT', '身高'], ['HABIT', '习惯']], devilPM = [['01', 'DOSSIER', 'Index', '档案', 'Personal Registry & Habitus'], ['02', 'TEMPERAMENT', 'Persona', '性格', ''], ['03', 'CHRONICLE', 'Narrative', '简介', 'Fragments of an Unspoken Chronicle']];
+      let devilAct = devilN, devilNote = -1, devilAF = null, devilCT = null, devilHT = null, devilHA = false, devilHP = null, devilHX = 0, devilHY = 0, devilLY = 0, devilVT = 0, devilHD = false, devilSC = false;
+
+      function devilPad() { const s = devilRl.querySelector('.devilR_sl'), h = devilRl.clientHeight, sh = s ? s.offsetHeight : 84; if (h > sh) devilRl.style.paddingTop = devilRl.style.paddingBottom = Math.max(120, Math.round((h - sh) / 2)) + 'px'; }
+      function devilRend() {
+        let h = '';
+        for (let c = 0; c < 3; c++)for (let i = 0; i < devilN; i++) {
+          const d = devilData[i], si = c * devilN + i, a = si === devilAct;
+          h += '<div class="devilR_sl' + (a ? ' devilR_act' : '') + '" data-devil-s="' + si + '" data-devil-c="' + i + '"><span class="devilR_hl" aria-hidden="true"></span><div class="devilR_p" data-devil-s="' + si + '" data-devil-c="' + i + '" role="option" tabindex="0" aria-selected="' + a + '"><img class="devilR_pbg" src="' + d[3] + '" alt="' + d[0] + '封面" draggable="false" style="object-position:' + (d[4] || '50% 30%') + '"><span class="devilR_psc" aria-hidden="true"></span><span class="devilR_pc"><span class="devilR_pn">' + d[0] + '</span><span class="devilR_ps" aria-hidden="true">' + d[1] + '</span></span><button type="button" class="devilR_eb" data-devil-e="' + i + '" data-devil-s="' + si + '" aria-label="查看' + d[0] + '详情"><span>ENTER</span><span class="devilR_ea" aria-hidden="true">→</span></button></div></div>';
+        }
+        devilRl.innerHTML = h; devilPad();
+        devilRl.querySelectorAll('.devilR_pbg').forEach(i => i.addEventListener('error', () => i.classList.add('devilR_err')));
+      }
+      function devilStep() { const s = devilRl.querySelectorAll('.devilR_sl'); return s.length > 1 ? s[1].offsetTop - s[0].offsetTop : 94; }
+      function devilBase() { const s = devilRl.querySelectorAll('.devilR_sl'); return s.length ? s[0].offsetTop - (devilRl.clientHeight - s[0].clientHeight) / 2 : 0; }
+      function devilNorm() { const g = devilStep() * devilN, t = devilRl.scrollTop; if (t < g * .5) { devilRl.scrollTop = t + g; devilVT += g; } else if (t > g * 1.5) { devilRl.scrollTop = t - g; devilVT -= g; } }
+      function devilMag(raw) { const st = devilStep(), b = devilBase(); if (!st) return raw; const r = raw - b, c = Math.round(r / st) * st, n = Math.max(-1, Math.min(1, (r - c) / (st * .5))); return b + c + (n * .34 + n * n * n * .66) * (st * .5); }
+      function devilCurv() {
+        const sl = devilRl.querySelectorAll('.devilR_sl'), cy = devilRl.scrollTop + devilRl.clientHeight / 2, md = Math.max(devilRl.clientHeight * .42, 130);
+        let best = devilAct, minD = 1e9;
+        sl.forEach((s, i) => {
+          const dist = Math.abs(s.offsetTop + s.offsetHeight / 2 - cy);
+          if (dist < minD) { minD = dist; best = i; }
+          const r = Math.min(dist / md, 1), p = s.querySelector('.devilR_p');
+          if (p) { p.style.transform = 'translateY(-50%) scale(' + (1 - r * .16).toFixed(3) + ')'; p.style.opacity = (1 - r * .44).toFixed(3); p.style.filter = 'blur(' + (r * 3.2).toFixed(2) + 'px) grayscale(' + Math.round(r * 78) + '%) brightness(' + (1.06 - r * .48).toFixed(2) + ')'; }
+        });
+        if (best !== devilAct) {
+          devilAct = best;
+          sl.forEach((s, i) => { const a = i === best; s.classList.toggle('devilR_act', a); const p = s.querySelector('.devilR_p'); if (p) p.setAttribute('aria-selected', a + ''); });
+          if (devilHA && navigator.vibrate) try { navigator.vibrate(8); } catch (e) { }
+        }
+      }
+      function devilAnim(to, dur) {
+        if (devilAF) { cancelAnimationFrame(devilAF); devilAF = null; }
+        const f = devilRl.scrollTop, chg = to - f;
+        if (Math.abs(chg) < .5 || !dur) { devilRl.scrollTop = to; devilNorm(); devilCurv(); return; }
+        const st = performance.now();
+        (function step(now) {
+          const p = Math.min((now - st) / dur, 1);
+          devilRl.scrollTop = f + chg * (1 - Math.pow(1 - p, 4)); devilNorm(); devilCurv();
+          devilAF = p < 1 ? requestAnimationFrame(step) : null;
+        })(st);
+      }
+      function devilGo(si, sm) { devilNorm(); const s = devilRl.querySelectorAll('.devilR_sl')[si]; if (s) devilAnim(s.offsetTop - (devilRl.clientHeight - s.clientHeight) / 2, sm ? 320 : 0); }
+      function devilClr() { if (devilHT) { clearTimeout(devilHT); devilHT = null; } }
+      function devilBeg(pid, x, y) {
+        devilClr(); devilHA = devilHD = false; devilHP = pid; devilHX = x; devilHY = devilLY = y; devilVT = devilRl.scrollTop;
+        devilHT = setTimeout(() => {
+          devilClr(); if (devilHA) return; devilHA = true;
+          if (devilAF) { cancelAnimationFrame(devilAF); devilAF = null; }
+          devilVT = devilRl.scrollTop; devilRoot.classList.add('devilR_hr');
+          if (devilRl.setPointerCapture && devilHP !== null && devilHP !== 't') try { devilRl.setPointerCapture(devilHP); } catch (e) { }
+        }, 140);
+      }
+      function devilMov(x, y) {
+        if (!devilHA) { if (Math.abs(x - devilHX) > 24 || Math.abs(y - devilHY) > 28) devilClr(); return; }
+        const dy = devilLY - y; devilLY = y;
+        if (Math.abs(y - devilHY) > 2) { devilHD = true; devilRoot.classList.add('devilR_hd'); }
+        devilVT += dy * 1.28; devilRl.scrollTop = devilMag(devilVT); devilNorm(); devilCurv();
+      }
+      function devilEnd() {
+        devilClr(); const wa = devilHA, wd = devilHD; devilHA = devilHD = false; devilHP = null;
+        devilRoot.classList.remove('devilR_hr', 'devilR_hd');
+        if (wa) { devilNorm(); devilCurv(); devilGo(devilAct, true); }
+        if (wa || wd) { devilSC = true; setTimeout(() => { devilSC = false; }, 240); }
+      }
+      function devilClip() {
+        const ap = devilRl.querySelector('.devilR_sl.devilR_act .devilR_p'), rr = devilRoot.getBoundingClientRect();
+        if (!ap || !rr.height) return 'inset(38% 16px 38% 16px round 999px)';
+        const pr = ap.getBoundingClientRect();
+        return 'inset(' + Math.max(0, Math.round(pr.top - rr.top)) + 'px ' + Math.max(0, Math.round(rr.right - pr.right)) + 'px ' + Math.max(0, Math.round(rr.bottom - pr.bottom)) + 'px ' + Math.max(0, Math.round(pr.left - rr.left)) + 'px round 999px)';
+      }
+      function devilOpen(ci) {
+        if (devilCT) { clearTimeout(devilCT); devilCT = null; }
+        const d = devilData[ci], qt = '“' + String(d[2] || '').trim().replace(/^[“"「『]+|[”"」』]+$/g, '') + '”', pos = ['devilR_pa', 'devilR_pb', 'devilR_pc2'];
+        devilNote = -1;
+        const bd = [
+          '<div class="devilR_l1"><span class="devilR_l1e">DOSSIER</span><span class="devilR_l1n">No. 01</span></div><div class="devilR_l2"><span class="devilR_l2c">' + d[6] + '</span><span class="devilR_l2e">' + devilPM[0][4] + '</span></div><div class="devilR_g">' + devilGM.map((m, k) => '<div class="devilR_gc"><div class="devilR_gl"><span class="devilR_gke">' + m[0] + '</span><span class="devilR_gkc">' + m[1] + '</span></div><span class="devilR_gv">' + (d[5][k] || '') + '</span></div>').join('') + '</div>',
+          '<div class="devilR_l1"><span class="devilR_l1e">TEMPERAMENT</span><span class="devilR_l1n">No. 02</span></div><div class="devilR_l2"><span class="devilR_l2c">' + d[7] + '</span><span class="devilR_l2e">' + d[8] + '</span></div><p class="devilR_l3">' + d[9] + '</p>',
+          '<div class="devilR_l1"><span class="devilR_l1e">CHRONICLE</span><span class="devilR_l1n">No. 03</span></div><div class="devilR_l2"><span class="devilR_l2c">' + d[10] + '</span><span class="devilR_l2e">' + devilPM[2][4] + '</span></div><p class="devilR_l3">' + d[11] + '</p>' + (d[12] && d[12].length ? '<div class="devilR_l4">' + d[12].map(t => '<span class="devilR_tg">' + t + '</span>').join('') + '</div>' : '')
+        ];
+        const ps = devilPM.map((m, ni) => '<div class="devilR_pw ' + pos[ni] + '" data-devil-w="' + ni + '"><button type="button" class="devilR_pbtn" data-devil-n="' + ni + '" aria-expanded="false"><span class="devilR_dot" aria-hidden="true"></span><span class="devilR_arm"><span class="devilR_peh">' + m[0] + ' / ' + m[1] + '</span><span class="devilR_ptr"><span class="devilR_pt">' + m[3] + '</span><span class="devilR_psh">' + m[2] + '</span></span></span></button><div class="devilR_pi devilR_h" data-devil-p="' + ni + '">' + bd[ni] + '</div></div>').join('');
+        devilDt.innerHTML = '<img class="devilR_dbg" src="' + d[3] + '" alt="' + d[0] + '立绘" draggable="false"><div class="devilR_dsc" aria-hidden="true"></div><div class="devilR_dc"><button type="button" class="devilR_bk" id="devilBk">← 返回</button><div class="devilR_et" aria-hidden="true"><div class="devilR_ea2"><span class="devilR_es">' + d[1] + '</span><span class="devilR_er"></span></div><div class="devilR_em"><span class="devilR_ev">' + d[0] + '</span><span class="devilR_eq">' + qt + '</span></div></div><div class="devilR_ef"><span class="devilR_feh">ARCHIVE</span><span class="devilR_fes">Editorial Folio</span></div><div class="devilR_pl">' + ps + '</div></div>';
+        const bg = devilDt.querySelector('.devilR_dbg'); if (bg) bg.addEventListener('error', () => bg.classList.add('devilR_err'));
+        const sc = devilClip();
+        devilDt.classList.remove('devilR_h', 'devilR_op', 'devilR_nf');
+        devilDt.style.transition = 'none'; devilDt.style.clipPath = sc; void devilDt.offsetWidth;
+        devilDt.style.transition = 'clip-path .46s cubic-bezier(.22,1,.36,1)'; devilDt.style.clipPath = 'inset(0 round 26px)';
+        devilDt.classList.add('devilR_op'); devilSt.classList.add('devilR_dim');
+      }
+      function devilTog(ni) {
+        const nx = devilNote === ni ? -1 : ni; devilNote = nx;
+        devilDt.classList.toggle('devilR_nf', nx !== -1);
+        devilDt.querySelectorAll('.devilR_pw').forEach((w, i) => {
+          const op = i === nx; w.classList.toggle('devilR_po', op);
+          const b = w.querySelector('.devilR_pbtn'), p = w.querySelector('.devilR_pi');
+          if (b) b.setAttribute('aria-expanded', op + ''); if (p) p.classList.toggle('devilR_h', !op);
+        });
+      }
+      function devilBack() {
+        devilSt.classList.remove('devilR_dim'); devilDt.classList.remove('devilR_op', 'devilR_nf');
+        devilDt.style.transition = 'clip-path .36s cubic-bezier(.4,0,.2,1)'; devilDt.style.clipPath = devilClip();
+        devilCT = setTimeout(() => { devilDt.classList.add('devilR_h'); devilCT = null; }, 360);
+      }
+
+      window.addEventListener('resize', () => { devilPad(); devilGo(devilAct, false); devilCurv(); });
+      devilRl.addEventListener('pointerdown', e => { if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('.devilR_eb')) return; devilBeg(e.pointerId, e.clientX, e.clientY); });
+      devilRl.addEventListener('pointermove', e => { if (devilHP === null || devilHP === 't' || e.pointerId !== devilHP) return; if (devilHA && e.cancelable) e.preventDefault(); devilMov(e.clientX, e.clientY); });
+      devilRl.addEventListener('pointerup', e => { if (devilHP !== null && e.pointerId === devilHP) devilEnd(); });
+      devilRl.addEventListener('pointercancel', e => { if (devilHP !== null && e.pointerId === devilHP) devilEnd(); });
+      devilRl.addEventListener('touchstart', e => { if (!e.target.closest('.devilR_eb') && devilHP === null && e.touches.length === 1) devilBeg('t', e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      devilRl.addEventListener('touchmove', e => { if (!e.touches.length) return; if (devilHA && e.cancelable) e.preventDefault(); if (devilHP === 't') devilMov(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+      devilRl.addEventListener('touchend', () => { if (devilHP === 't') devilEnd(); });
+      devilRl.addEventListener('touchcancel', () => { if (devilHP === 't') devilEnd(); });
+      devilRl.addEventListener('contextmenu', e => { if (devilHA || devilHD) e.preventDefault(); });
+      devilRl.addEventListener('click', e => {
+        const eb = e.target.closest('.devilR_eb');
+        if (eb) { if (devilSC) { e.preventDefault(); e.stopPropagation(); return; } const es = +eb.dataset.devilS, ec = +eb.dataset.devilE; if (!Number.isNaN(ec) && es === devilAct) devilOpen(ec); return; }
+        if (devilSC) { e.preventDefault(); e.stopPropagation(); return; }
+        const pt = e.target.closest('.devilR_p'); if (!pt) return;
+        const si = +pt.dataset.devilS; if (!Number.isNaN(si) && si !== devilAct) devilGo(si, true);
+      });
+      devilDt.addEventListener('click', e => {
+        if (e.target.closest('#devilBk')) { devilBack(); return; }
+        const pb = e.target.closest('.devilR_pbtn');
+        if (pb) { const ni = +pb.dataset.devilN; if (!Number.isNaN(ni)) devilTog(ni); return; }
+        if (!e.target.closest('.devilR_pi')) devilTog(-1);
+      });
+      devilRend(); devilGo(devilAct, false); devilCurv();
+    })();
+  </script>
+
+</body>
+
+</html>
